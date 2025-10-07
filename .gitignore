@@ -1,0 +1,26 @@
+# Python
+venv/
+backend/venv/
+*.pyc
+__pycache__/
+
+# Env
+.env
+.env.*
+.env.local
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
+frontend/.vercel/
+frontend/out/
+frontend/.env.local
+frontend/.env
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
