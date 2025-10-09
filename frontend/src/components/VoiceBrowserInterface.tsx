@@ -39,7 +39,7 @@ class VoiceBrowserAPIClient implements VoiceBrowserAPI {
     const response = await fetch(`${this.baseUrl}/api/command`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ command, session_id: sessionId }) // ✅ FIXED: No escape characters
+      body: JSON.stringify({ command, session_id: sessionId })
     });
     
     if (!response.ok) {
@@ -57,7 +57,7 @@ class VoiceBrowserAPIClient implements VoiceBrowserAPI {
     const response = await fetch(`${this.baseUrl}/api/interactive-command`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ command, session_id: sessionId }) // ✅ FIXED: No escape characters
+      body: JSON.stringify({ command, session_id: sessionId })
     });
     
     if (!response.ok) {
@@ -74,7 +74,7 @@ class VoiceBrowserAPIClient implements VoiceBrowserAPI {
     
     const formData = new FormData();
     formData.append('audio', audioBlob, 'recording.webm');
-    formData.append('session_id', sessionId); // ✅ FIXED: No escape characters
+    formData.append('session_id', sessionId);
     formData.append('provider', 'groq');
 
     const response = await fetch(`${this.baseUrl}/api/voice-command`, {
@@ -129,7 +129,7 @@ class VoiceBrowserAPIClient implements VoiceBrowserAPI {
 export const VoiceBrowserInterface: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [sessionId] = useState(`session_${Date.now()}`); // ✅ FIXED: No escape characters
+  const [sessionId] = useState(`session_${Date.now()}`);
   const [apiClient] = useState(new VoiceBrowserAPIClient());
   const [availableTools, setAvailableTools] = useState<any[]>([]);
   const [isConnected, setIsConnected] = useState(false);
@@ -238,24 +238,24 @@ python main.py
           const data = JSON.parse(event.data);
           console.log('📨 Interactive message received:', data);
           
-          if (data.type === 'user_input_request') { // ✅ FIXED: No escape characters
+          if (data.type === 'user_input_request') {
             setWaitingForInput(true);
             setInputPrompt(data.prompt);
             addMessage({
               type: 'assistant',
               content: `🤔 **User Input Needed:**\n\n${data.prompt}\n\nPlease provide the requested information in the modal that appeared.`
             });
-          } else if (data.type === 'automation_status') { // ✅ FIXED: No escape characters
+          } else if (data.type === 'automation_status') {
             addMessage({
               type: 'assistant', 
               content: `🔄 **Automation Status:** ${data.message}`
             });
-          } else if (data.type === 'automation_result') { // ✅ FIXED: No escape characters
+          } else if (data.type === 'automation_result') {
             addMessage({
               type: 'assistant',
               content: `✅ **Automation Complete:** ${JSON.stringify(data.data)}`
             });
-          } else if (data.type === 'automation_error') { // ✅ FIXED: No escape characters
+          } else if (data.type === 'automation_error') {
             addMessage({
               type: 'assistant',
               content: `❌ **Automation Error:** ${data.message}`,
@@ -291,7 +291,7 @@ python main.py
   const addMessage = (message: Omit<Message, 'id' | 'timestamp'>) => {
     const newMessage: Message = {
       ...message,
-      id: `${message.type}_${Date.now()}_${Math.random()}`, // ✅ FIXED: No escape characters
+      id: `${message.type}_${Date.now()}_${Math.random()}`,
       timestamp: new Date()
     };
     setMessages(prev => [...prev, newMessage]);
@@ -305,7 +305,7 @@ python main.py
       // Send input via WebSocket
       if (interactiveWs && interactiveWs.readyState === WebSocket.OPEN) {
         interactiveWs.send(JSON.stringify({
-          type: 'user_input_response', // ✅ FIXED: No escape characters
+          type: 'user_input_response',
           input: userInput
         }));
         console.log('📤 Sent user input via WebSocket:', userInput);
@@ -358,9 +358,9 @@ python main.py
       let responseContent = result.response || '✅ Interactive command executed successfully!';
       
       // Add execution details if available
-      if (result.execution_results && result.execution_results.length > 0) { // ✅ FIXED: No escape characters
-        const successfulActions = result.execution_results.filter((r: any) => r.success); // ✅ FIXED: No escape characters
-        const failedActions = result.execution_results.filter((r: any) => !r.success); // ✅ FIXED: No escape characters
+      if (result.execution_results && result.execution_results.length > 0) {
+        const successfulActions = result.execution_results.filter((r: any) => r.success);
+        const failedActions = result.execution_results.filter((r: any) => !r.success);
         
         if (successfulActions.length > 0) {
           responseContent += `\n\n✅ **Interactive Actions Completed:**\n${successfulActions.map((r: any) => `• ${r.description}`).join('\n')}`;
@@ -374,8 +374,8 @@ python main.py
       addMessage({
         type: 'assistant',
         content: responseContent,
-        executionTime: result.execution_time, // ✅ FIXED: No escape characters
-        tools: result.execution_results?.map((r: any) => r.description) || [] // ✅ FIXED: No escape characters
+        executionTime: result.execution_time,
+        tools: result.execution_results?.map((r: any) => r.description) || []
       });
     } catch (error) {
       console.error('❌ Interactive command error:', error);
@@ -422,10 +422,10 @@ python main.py
       let responseContent = result.response || '✅ Browser Use command executed successfully!';
       
       // Add execution details if available
-      if (result.execution_results && result.execution_results.length > 0) { // ✅ FIXED: No escape characters
-        console.log('📊 Detailed execution results:', result.execution_results); // ✅ FIXED: No escape characters
-        const successfulActions = result.execution_results.filter((r: any) => r.success); // ✅ FIXED: No escape characters
-        const failedActions = result.execution_results.filter((r: any) => !r.success); // ✅ FIXED: No escape characters
+      if (result.execution_results && result.execution_results.length > 0) {
+        console.log('📊 Detailed execution results:', result.execution_results);
+        const successfulActions = result.execution_results.filter((r: any) => r.success);
+        const failedActions = result.execution_results.filter((r: any) => !r.success);
         
         if (successfulActions.length > 0) {
           responseContent += `\n\n✅ **Completed Browser Actions:**\n${successfulActions.map((r: any) => `• ${r.description}`).join('\n')}`;
@@ -446,8 +446,8 @@ python main.py
       addMessage({
         type: 'assistant',
         content: responseContent,
-        executionTime: result.execution_time, // ✅ FIXED: No escape characters
-        tools: result.execution_results?.map((r: any) => r.description) || [] // ✅ FIXED: No escape characters
+        executionTime: result.execution_time,
+        tools: result.execution_results?.map((r: any) => r.description) || []
       });
     } catch (error) {
       console.error('❌ Text command error:', error);
@@ -494,9 +494,9 @@ python main.py
       // Add assistant response
       let responseContent = result.response || '✅ Voice command executed successfully!';
       
-      if (result.execution_results && result.execution_results.length > 0) { // ✅ FIXED: No escape characters
-        const successfulActions = result.execution_results.filter((r: any) => r.success); // ✅ FIXED: No escape characters
-        const failedActions = result.execution_results.filter((r: any) => !r.success); // ✅ FIXED: No escape characters
+      if (result.execution_results && result.execution_results.length > 0) {
+        const successfulActions = result.execution_results.filter((r: any) => r.success);
+        const failedActions = result.execution_results.filter((r: any) => !r.success);
         
         if (successfulActions.length > 0) {
           responseContent += `\n\n✅ **Browser Actions Completed:**\n${successfulActions.map((r: any) => `• ${r.description}`).join('\n')}`;
@@ -510,8 +510,8 @@ python main.py
       addMessage({
         type: 'assistant',
         content: responseContent,
-        executionTime: result.execution_time, // ✅ FIXED: No escape characters
-        tools: result.execution_results?.map((r: any) => r.description) || [] // ✅ FIXED: No escape characters
+        executionTime: result.execution_time,
+        tools: result.execution_results?.map((r: any) => r.description) || []
       });
     } catch (error) {
       console.error('❌ Voice command error:', error);
@@ -546,7 +546,7 @@ python main.py
       addMessage({
         type: 'assistant',
         content: `🧪 **Browser Use Test Results:**\n\n✅ Health Check: ${health.status}\n✅ Tools Available: ${Object.keys(tools.tools || {}).length}\n✅ Browser Automation: ${result.success ? 'Working' : 'Failed'}\n\n**Full Test Response:**\n${result.response}`,
-        tools: ['browser_use_test'] // ✅ FIXED: No escape characters
+        tools: ['browser_use_test']
       });
       
     } catch (error) {
@@ -778,7 +778,6 @@ Ready for new browser automation commands. Try:
                 : "Backend disconnected - please start your Python server"
             }
             className={!isConnected || waitingForInput ? "opacity-50" : ""}
-            disabled={waitingForInput}
           />
         </motion.div>
 
