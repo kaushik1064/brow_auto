@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, User, Loader2, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { automationAPI, TaskStatus } from '../services/api';
@@ -16,7 +16,7 @@ interface ChatInterfaceProps {
   className?: string;
 }
 
-export const ChatInterface: React.FC<ChatInterfaceProps> = ({ className }) => {
+export const ChatInterface = forwardRef<any, ChatInterfaceProps>(({ className }, ref) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -27,6 +27,13 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ className }) => {
   ]);
   const [activeTaskIds, setActiveTaskIds] = useState<Set<string>>(new Set());
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Expose addMessage method to parent component
+  useImperativeHandle(ref, () => ({
+    addMessage: (message: Message) => {
+      setMessages(prev => [...prev, message]);
+    }
+  }));
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -216,4 +223,6 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ className }) => {
       </div>
     </div>
   );
-};
+});
+
+ChatInterface.displayName = 'ChatInterface';
