@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { PromptInputBox } from './ui/ai-prompt-box'; // ← Your component
-import { ChatInterface } from './ChatInterface';
+import { PromptInputBox } from '@/components/ui/ai-prompt-box'; // ← Your component
+import { ChatInterface } from '@/components/ChatInterface';
 import { Bot, Settings, BarChart3, Wifi, WifiOff } from 'lucide-react';
-import { Button } from './ui/button';
+import { Button } from '@/components/ui/button';
 
 export const BrowserAutomationInterface: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
