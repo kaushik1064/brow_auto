@@ -11,7 +11,7 @@ class GeminiService:
     def __init__(self):
         if hasattr(settings, 'GOOGLE_API_KEY') and settings.GOOGLE_API_KEY:
             genai.configure(api_key=settings.GOOGLE_API_KEY)
-            self.model = genai.GenerativeModel('gemini-2.-flash')
+            self.model = genai.GenerativeModel('gemini-2.5-flash')
         else:
             self.model = None
             logger.warning("⚠️ Google API key not configured - Gemini features will be limited")
